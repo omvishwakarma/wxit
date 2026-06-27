@@ -6,9 +6,60 @@ export const company = {
   phone: "(+91) 8527707674",
   phoneHref: "tel:+918527707674",
   whatsapp: "https://wa.me/918527707674",
-  address: "India",
+  address: "3A-35 NIT Faridabad, 121001, (Delhi NCR), Haryana, India",
   yearsExperience: 10,
   projectsCompleted: "100+",
+};
+
+export const contactPage = {
+  title: "Contact Us",
+  subtitle: "We take care of your IT, so you can focus on your business.",
+  description:
+    "Get a free consultancy session with our experts. Share your requirements for IT staff augmentation, AI & LLM solutions, or development services — we'll respond within 24 hours.",
+  formServices: [
+    "IT Staff Augmentation",
+    "AI & LLM Solutions",
+    "Web Application Development",
+    "Mobile App Development",
+    "Custom Software Development",
+    "Digital Marketing",
+    "WordPress Development",
+    "Other",
+  ],
+  offices: [
+    {
+      label: "Head Office",
+      city: "Faridabad (Delhi NCR)",
+      address: "3A-35 NIT Faridabad, 121001, Haryana, India",
+      phone: "(+91) 8527707674",
+      phoneHref: "tel:+918527707674",
+      isPrimary: true,
+    },
+    {
+      label: "Branch Office",
+      city: "Noida",
+      address:
+        "Office No-F06, Sector-2, B69, near Metro Station Noida Sector 15, A Block, Sector 15, Noida, Uttar Pradesh 201301",
+      phone: "(+91) 8527707674",
+      phoneHref: "tel:+918527707674",
+      mapQuery:
+        "Office+No-F06+Sector+15+Noida+Metro+Station+201301",
+      mapsUrl: "https://share.google/7sLCsmd9CqWE0RixK",
+    },
+    {
+      label: "International Office",
+      city: "Kuwait",
+      address: "Tawfiq Street, Block 10, Bld 10, Salmiya, Kuwait",
+      phone: "09540902265",
+      phoneHref: "tel:+9659540902265",
+    },
+  ],
+  highlights: [
+    { label: "Free Consultancy", value: "No obligation" },
+    { label: "Response Time", value: "Within 24 hours" },
+    { label: "Support", value: "24×7 available" },
+    { label: "Experience", value: "10+ years" },
+  ],
 };
 
 export const navLinks = {

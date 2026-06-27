@@ -13,10 +13,12 @@ export function Footer() {
               </div>
               <span className="text-xl font-bold">{company.name}</span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              {company.fullName} — delivering innovative web and mobile solutions
-              for startups to enterprises for over {company.yearsExperience} years.
-            </p>
+                <p className="mt-4 text-sm leading-relaxed text-muted">
+                  {company.fullName} — delivering IT staff augmentation, AI
+                  solutions, and development services for startups to enterprises
+                  for over {company.yearsExperience} years.
+                </p>
+                <p className="mt-2 text-sm text-muted">{company.address}</p>
             <div className="mt-6 space-y-2 text-sm text-muted">
               <p>
                 <span className="font-medium text-foreground">Phone:</span>{" "}

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { company } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: `Get in touch with ${company.fullName} for a free consultancy on your next project.`,
+  title: "Contact Us",
+  description: `Contact ${company.fullName}. Phone: ${company.phone}, Email: ${company.email}. Free consultancy for IT staff augmentation, AI & development services.`,
 };
 
 export default function ContactLayout({
