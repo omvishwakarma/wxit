@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { trustedLogos } from "@/data/site";
 
 export function TrustedBy() {
@@ -10,14 +11,17 @@ export function TrustedBy() {
           Trusted by innovative companies worldwide
         </p>
         <div className="relative overflow-hidden">
-          <div className="animate-marquee flex w-max gap-16">
+          <div className="animate-marquee flex w-max items-center gap-16">
             {logos.map((logo, i) => (
-              <span
-                key={`${logo}-${i}`}
-                className="whitespace-nowrap text-xl font-bold text-foreground/20"
-              >
-                {logo}
-              </span>
+              <Image
+                key={`${logo.src}-${i}`}
+                src={logo.src}
+                alt={logo.name}
+                width={logo.width}
+                height={logo.height}
+                className="h-8 w-auto max-w-[140px] object-contain opacity-30 grayscale"
+                unoptimized
+              />
             ))}
           </div>
         </div>

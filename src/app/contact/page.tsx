@@ -21,7 +21,7 @@ export default function ContactPage() {
   };
 
   const primaryOffice = contactPage.offices.find((o) => o.isPrimary);
-  const mapOffice = contactPage.offices.find((o) => o.mapQuery);
+  const mapOffice = contactPage.offices.find((o) => o.mapEmbedUrl);
 
   return (
     <>
@@ -324,7 +324,7 @@ export default function ContactPage() {
       </section>
 
       {/* Map */}
-      {mapOffice?.mapQuery && (
+      {mapOffice?.mapEmbedUrl && (
         <section className="border-t border-border">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -345,10 +345,11 @@ export default function ContactPage() {
             <div className="overflow-hidden rounded-2xl border border-border">
               <iframe
                 title={`${company.name} — ${mapOffice.city} office`}
-                src={`https://maps.google.com/maps?q=${mapOffice.mapQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
+                src={mapOffice.mapEmbedUrl}
                 className="h-80 w-full sm:h-96"
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
               />
             </div>
             <p className="mt-4 text-sm text-muted">{mapOffice.address}</p>

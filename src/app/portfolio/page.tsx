@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
-import { portfolio } from "@/data/site";
+import { projects } from "@/data/projects";
+import { ProjectCard } from "@/components/shared/ContentSections";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
@@ -19,31 +20,9 @@ export default function PortfolioPage() {
           description="A selection of our recent work across web development, mobile apps, and digital platforms."
         />
 
-        <div className="mt-16 grid gap-8 sm:grid-cols-2">
-          {portfolio.map((project) => (
-            <div
-              key={project.title}
-              className="card-hover overflow-hidden rounded-2xl border border-border bg-surface"
-            >
-              <div
-                className={`flex h-56 items-center justify-center bg-gradient-to-br ${project.color}`}
-              >
-                <span className="text-6xl font-bold text-white/90">
-                  {project.title.charAt(0)}
-                </span>
-              </div>
-              <div className="p-8">
-                <p className="text-xs font-medium uppercase tracking-wider text-primary">
-                  {project.category}
-                </p>
-                <h3 className="mt-2 text-2xl font-bold">{project.title}</h3>
-                <p className="mt-2 text-muted">Technology: {project.tech}</p>
-                <p className="mt-4 leading-relaxed text-muted">
-                  A fully custom solution built with modern technologies,
-                  delivering exceptional user experience and performance.
-                </p>
-              </div>
-            </div>
+        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
 

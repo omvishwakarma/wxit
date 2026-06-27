@@ -1,68 +1,116 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { navLinks, services } from "@/data/site";
+import { servicesContent } from "@/data/services-content";
+import { caseStudies } from "@/data/projects";
+import { navLinks, homeServices, company } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CaseStudyCard } from "@/components/shared/ContentSections";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Services",
-  description:
-    "Web app development, mobile apps, AI solutions, and digital marketing services by Wxit.",
+  description: `${company.fullName} — IT staff augmentation, AI & LLM solutions, web and mobile development, and digital marketing.`,
 };
 
 export default function ServicesPage() {
   return (
-    <div className="py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Services"
-          title="Your complete digital toolkit"
-          description="Everything you need to build, automate, and scale your business — from web apps to AI-powered solutions."
-        />
-
-        {navLinks.services.groups.map((group) => (
-          <div key={group.title} className="mt-16">
-            <h2 className="text-2xl font-bold">
-              {group.emoji} {group.title}
-            </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {group.items.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="card-hover group flex items-center justify-between rounded-xl border border-border bg-surface p-5"
-                >
-                  <span className="font-medium group-hover:text-primary">
-                    {item.label}
-                  </span>
-                  <ArrowRight
-                    size={16}
-                    className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary"
-                  />
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        <div className="mt-20 rounded-2xl bg-surface-muted p-8 sm:p-12">
-          <h2 className="text-2xl font-bold">Featured Services</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {services.map((service) => (
+    <>
+      <section className="hero-grid border-b border-border py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Services"
+            title="Your complete digital toolkit"
+            description="IT staff augmentation, AI & LLM solutions, and full product engineering — everything you need to build, automate, and scale."
+          />
+          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+            {homeServices.map((service) => (
               <Link
                 key={service.title}
                 href={service.href}
-                className="card-hover rounded-xl border border-border bg-surface p-6"
+                className="card-hover rounded-2xl border border-primary/20 bg-surface p-6"
               >
-                <h3 className="font-bold group-hover:text-primary">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted">{service.description}</p>
+                <h2 className="font-bold text-foreground">{service.title}</h2>
+                <p className="mt-2 text-sm text-muted line-clamp-3">
+                  {service.description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  Learn more
+                  <ArrowRight size={14} />
+                </span>
               </Link>
             ))}
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      {navLinks.services.groups.map((group) => (
+        <section
+          key={group.title}
+          className={group.title === "IT & AI" ? "bg-surface-muted py-16 sm:py-20" : "py-16 sm:py-20"}
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold">
+              {group.emoji} {group.title}
+            </h2>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((item) => {
+                const detail = servicesContent.find(
+                  (s) => s.slug === item.href.replace("/services/", "")
+                );
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="card-hover group rounded-xl border border-border bg-surface p-5"
+                  >
+                    <span className="font-semibold group-hover:text-primary">
+                      {item.label}
+                    </span>
+                    {detail && (
+                      <p className="mt-2 text-sm text-muted line-clamp-2">
+                        {detail.description}
+                      </p>
+                    )}
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                      View details
+                      <ArrowRight size={12} />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section className="bg-surface-muted py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Case Studies"
+            title="Real outcomes from our services"
+            description="From AI copilots to mobile apps and staff augmentation — see the measurable impact we've delivered."
+          />
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            {caseStudies.slice(0, 6).map((study) => (
+              <CaseStudyCard key={study.slug} study={study} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 text-center">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold sm:text-3xl">Not sure which service fits?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-muted">
+            Book a free consultancy — we&apos;ll map your requirements to the right
+            team, technology, and engagement model.
+          </p>
+          <div className="mt-8">
+            <Button href="/contact">Get Free Consultancy</Button>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

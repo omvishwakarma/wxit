@@ -42,9 +42,10 @@ export const contactPage = {
         "Office No-F06, Sector-2, B69, near Metro Station Noida Sector 15, A Block, Sector 15, Noida, Uttar Pradesh 201301",
       phone: "(+91) 8527707674",
       phoneHref: "tel:+918527707674",
-      mapQuery:
-        "Office+No-F06+Sector+15+Noida+Metro+Station+201301",
-      mapsUrl: "https://share.google/7sLCsmd9CqWE0RixK",
+      mapEmbedUrl:
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.485305833989!2d77.3114205!3d28.585214399999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce5e92a7a52b3%3A0x93ad94740bbfdc4d!2sWxit%20Consultant%20Services%20Private%20Limited!5e0!3m2!1sen!2sin!4v1782560894674!5m2!1sen!2sin",
+      mapsUrl:
+        "https://www.google.com/maps/place/Wxit+Consultant+Services+Private+Limited/@28.5852144,77.3114205,17z/data=!4m14!1m7!3m6!1s0x390ce5e92a7a52b3:0x93ad94740bbfdc4d!2sWxit+Consultant+Services+Private+Limited!8m2!3d28.5851812!4d77.3113594!16s%2Fg%2F11x3150gc6!3m5!1s0x390ce5e92a7a52b3:0x93ad94740bbfdc4d!8m2!3d28.5851812!4d77.3113594!16s%2Fg%2F11x3150gc6?entry=ttu",
     },
     {
       label: "International Office",
@@ -110,9 +111,10 @@ export const navLinks = {
         ],
       },
       {
-        title: "AI & ML",
-        emoji: "🧠",
+        title: "IT & AI",
+        emoji: "🚀",
         items: [
+          { label: "IT Staff Augmentation", href: "/services/staff-augmentation" },
           { label: "Artificial Intelligence", href: "/services/ai" },
           { label: "AR/VR Solutions", href: "/services/ar-vr" },
           { label: "Big Data & Analytics", href: "/services/big-data" },
@@ -346,24 +348,28 @@ export const portfolio = [
     category: "Web Development",
     tech: "React, Node.js",
     color: "from-orange-400 to-amber-500",
+    image: "/images/projects/sw-shopper-cover.jpg",
   },
   {
     title: "Trails Sports Events",
     category: "Web Development",
     tech: "Next.js, PostgreSQL",
     color: "from-violet-400 to-purple-500",
+    image: "/images/projects/trails-sports-cover.jpg",
   },
   {
     title: "I Mobile Accessories",
     category: "E-Commerce",
     tech: "WordPress, WooCommerce",
     color: "from-emerald-400 to-teal-500",
+    image: "/images/projects/i-mobile-accessories-cover.jpg",
   },
   {
     title: "Q8 Padel",
     category: "Sports Platform",
     tech: "React Native, Firebase",
     color: "from-sky-400 to-blue-500",
+    image: "/images/projects/q8-padel-cover.jpg",
   },
 ];
 
@@ -415,8 +421,21 @@ export const blogPosts = [
   },
 ];
 
+/** Client logos from wxites.com "Our Collaborators" section */
 export const trustedLogos = [
-  "TechCorp", "InnovateLab", "DataFlow", "CloudNine", "NextGen", "SmartBiz",
+  { name: "Collaborator", src: "/images/logos/collaborator-01.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-02.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-03.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-04.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-05.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-06.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-07.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-08.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-09.png", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-10.jpg", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-11.png", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-12.png", width: 100, height: 100 },
+  { name: "Collaborator", src: "/images/logos/collaborator-13.jpg", width: 100, height: 100 },
 ];
 
 export const footerLinks = {

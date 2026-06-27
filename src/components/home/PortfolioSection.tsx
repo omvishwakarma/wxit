@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { portfolio } from "@/data/site";
+import { ProjectCardLink } from "@/components/shared/ContentSections";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
@@ -24,28 +24,7 @@ export function PortfolioSection() {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {portfolio.map((project) => (
-            <Link
-              key={project.title}
-              href="/portfolio"
-              className="card-hover group overflow-hidden rounded-2xl border border-border bg-surface"
-            >
-              <div
-                className={`flex h-40 items-center justify-center bg-gradient-to-br ${project.color}`}
-              >
-                <span className="text-4xl font-bold text-white/90">
-                  {project.title.charAt(0)}
-                </span>
-              </div>
-              <div className="p-5">
-                <p className="text-xs font-medium uppercase tracking-wider text-primary">
-                  {project.category}
-                </p>
-                <h3 className="mt-1 font-bold text-foreground group-hover:text-primary">
-                  {project.title}
-                </h3>
-                <p className="mt-1 text-sm text-muted">{project.tech}</p>
-              </div>
-            </Link>
+            <ProjectCardLink key={project.title} project={project} />
           ))}
         </div>
       </div>
