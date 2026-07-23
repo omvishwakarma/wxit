@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { testimonials } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -18,14 +18,19 @@ export function TestimonialsSection() {
     <section className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Client Stories"
-          title="No hype here. Just results."
-          description="Teams use Wxit to scale engineering, ship AI systems, and build products — from startups to enterprises."
+          eyebrow="Testimonials"
+          title="Clients who trust WXIT to ship"
+          description="Teams across the US, UK, and beyond use WXIT to scale engineering and deliver products."
         />
 
         <div className="relative mx-auto mt-16 max-w-4xl">
           <div className="rounded-2xl border border-border bg-surface p-8 sm:p-12">
-            <Quote size={32} className="text-primary/30" />
+            <div className="flex gap-1 text-primary" aria-label="5 star rating">
+              {Array.from({ length: testimonial.rating }).map((_, i) => (
+                <Star key={i} size={18} fill="currentColor" />
+              ))}
+            </div>
+            <Quote size={32} className="mt-4 text-primary/30" />
             <blockquote className="mt-4 text-xl leading-relaxed text-foreground sm:text-2xl">
               &ldquo;{testimonial.quote}&rdquo;
             </blockquote>
@@ -33,6 +38,9 @@ export function TestimonialsSection() {
               <div>
                 <p className="font-bold text-foreground">{testimonial.author}</p>
                 <p className="text-sm text-muted">{testimonial.role}</p>
+                <p className="mt-1 text-sm font-medium text-primary">
+                  {testimonial.country}
+                </p>
               </div>
               <div className="rounded-xl bg-primary-light px-6 py-3 text-center">
                 <p className="text-2xl font-bold text-primary">

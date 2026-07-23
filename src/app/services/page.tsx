@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `${company.fullName} — IT staff augmentation, AI & LLM solutions, web and mobile development, and digital marketing.`,
+  description: `${company.fullName} — web development, mobile apps, UI/UX, ecommerce, AI solutions, dedicated developers, and IT staff augmentation.`,
 };
 
 export default function ServicesPage() {
@@ -23,12 +23,12 @@ export default function ServicesPage() {
             title="Your complete digital toolkit"
             description="IT staff augmentation, AI & LLM solutions, and full product engineering — everything you need to build, automate, and scale."
           />
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {homeServices.map((service) => (
               <Link
                 key={service.title}
                 href={service.href}
-                className="card-hover rounded-2xl border border-primary/20 bg-surface p-6"
+                className="card-hover rounded-2xl border border-border bg-surface p-6"
               >
                 <h2 className="font-bold text-foreground">{service.title}</h2>
                 <p className="mt-2 text-sm text-muted line-clamp-3">

@@ -9,13 +9,13 @@ export function CTASection() {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,79,0,0.15),transparent_60%)]" />
           <div className="relative">
             <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-              Ready to scale your team
+              Need a Development Team?
               <br />
-              or ship your AI project?
+              Let&apos;s Discuss Your Project
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-white/70">
-              Get engineers onboarded in 48 hours, or kick off an AI & LLM
-              engagement — free consultation, no commitment.
+              Book a free consultation — we&apos;ll respond within 24 hours with
+              clear next steps, timeline, and estimate.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
@@ -23,16 +23,16 @@ export function CTASection() {
                 size="lg"
                 className="bg-primary hover:bg-primary-hover"
               >
-                Hire Engineers
+                Book Free Consultation
                 <ArrowRight size={18} />
               </Button>
               <Button
-                href="/contact"
+                href="/portfolio"
                 variant="outline"
                 size="lg"
                 className="border-white/30 text-white hover:bg-white/10"
               >
-                Discuss AI Project
+                View Portfolio
               </Button>
             </div>
           </div>

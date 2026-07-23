@@ -1,30 +1,39 @@
 import { ArrowRight } from "lucide-react";
-import { portfolio } from "@/data/site";
+import { projects } from "@/data/projects";
 import { ProjectCardLink } from "@/components/shared/ContentSections";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
 export function PortfolioSection() {
   return (
-    <section className="bg-surface-muted py-20 sm:py-28">
+    <section id="portfolio" className="bg-surface-muted py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="Portfolio"
-            title="Completed Projects"
-            description="From e-commerce platforms to sports event management — see how we help businesses transform digitally."
+            title="Projects that prove delivery"
+            description="Real products across ecommerce, healthcare, sports, and more — with clear problem, solution, and stack."
             align="left"
             className="max-w-xl"
           />
-          <Button href="/portfolio" variant="outline">
-            View All Projects
-            <ArrowRight size={16} />
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/portfolio" variant="outline">
+              View All Projects
+              <ArrowRight size={16} />
+            </Button>
+            <Button href="/case-studies" variant="ghost">
+              Case Studies
+            </Button>
+          </div>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {portfolio.map((project) => (
-            <ProjectCardLink key={project.title} project={project} />
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.slice(0, 6).map((project) => (
+            <ProjectCardLink
+              key={project.slug}
+              project={project}
+              href={`/portfolio#${project.slug}`}
+            />
           ))}
         </div>
       </div>

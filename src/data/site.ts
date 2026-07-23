@@ -1,30 +1,44 @@
+export const siteUrl = "https://wxit.vercel.app";
+
 export const company = {
-  name: "Wxit",
+  name: "WXIT",
   fullName: "Wxit Consultant Services Pvt Ltd",
-  tagline: "Scale your team. Ship AI. Build faster.",
+  tagline: "Build Scalable Web, Mobile & AI Solutions",
+  logo: "/images/wxit-logo.jpg",
   email: "info@wxites.com",
   phone: "(+91) 8527707674",
   phoneHref: "tel:+918527707674",
   whatsapp: "https://wa.me/918527707674",
   address: "3A-35 NIT Faridabad, 121001, (Delhi NCR), Haryana, India",
-  yearsExperience: 10,
-  projectsCompleted: "100+",
+  yearsExperience: 11,
+  projectsCompleted: "200+",
+  clients: "50+",
+  responseTime: "24 Hour",
 };
 
 export const contactPage = {
   title: "Contact Us",
-  subtitle: "We take care of your IT, so you can focus on your business.",
+  subtitle: "Let's discuss your project",
   description:
-    "Get a free consultancy session with our experts. Share your requirements for IT staff augmentation, AI & LLM solutions, or development services — we'll respond within 24 hours.",
+    "Share your requirements for a free consultation. We'll respond within 24 hours with next steps, timeline, and a clear estimate.",
   formServices: [
-    "IT Staff Augmentation",
-    "AI & LLM Solutions",
-    "Web Application Development",
+    "Web Development",
     "Mobile App Development",
-    "Custom Software Development",
-    "Digital Marketing",
-    "WordPress Development",
+    "UI/UX Design",
+    "Ecommerce Development",
+    "AI Solutions",
+    "Dedicated Developers",
+    "IT Staff Augmentation",
+    "Maintenance & Support",
     "Other",
+  ],
+  budgets: [
+    "Under $1,000",
+    "$1,000 – $5,000",
+    "$5,000 – $15,000",
+    "$15,000 – $50,000",
+    "$50,000+",
+    "Not sure yet",
   ],
   offices: [
     {
@@ -56,12 +70,23 @@ export const contactPage = {
     },
   ],
   highlights: [
-    { label: "Free Consultancy", value: "No obligation" },
+    { label: "Free Consultation", value: "No obligation" },
     { label: "Response Time", value: "Within 24 hours" },
-    { label: "Support", value: "24×7 available" },
-    { label: "Experience", value: "10+ years" },
+    { label: "NDA Available", value: "On request" },
+    { label: "Experience", value: "11+ years" },
   ],
 };
+
+/** Primary nav — keep it lean for conversion */
+export const primaryNav = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Technologies", href: "/#technologies" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
 export const navLinks = {
   company: {
@@ -76,14 +101,18 @@ export const navLinks = {
   industries: {
     label: "Industries",
     items: [
-      { label: "Cyber Security", href: "/industries/cyber-security", emoji: "🛡️" },
       { label: "Healthcare", href: "/industries/healthcare", emoji: "⚕️" },
+      { label: "FinTech", href: "/industries#fintech", emoji: "💳" },
       { label: "Education", href: "/industries/education", emoji: "🏫" },
       { label: "Real Estate", href: "/industries/real-estate", emoji: "🏠" },
-      { label: "Gaming", href: "/industries/gaming", emoji: "🎮" },
-      { label: "Food Ordering", href: "/industries/food-ordering", emoji: "🥘" },
-      { label: "Social", href: "/industries/social", emoji: "📱" },
-      { label: "Media & Entertainment", href: "/industries/media", emoji: "📰" },
+      { label: "Travel", href: "/industries#travel", emoji: "✈️" },
+      { label: "Retail", href: "/industries#retail", emoji: "🛍️" },
+      { label: "Manufacturing", href: "/industries#manufacturing", emoji: "🏭" },
+      { label: "Logistics", href: "/industries#logistics", emoji: "🚚" },
+      { label: "Construction", href: "/industries#construction", emoji: "🏗️" },
+      { label: "Ecommerce", href: "/industries#ecommerce", emoji: "🛒" },
+      { label: "SaaS", href: "/industries#saas", emoji: "☁️" },
+      { label: "AI", href: "/services/ai", emoji: "🤖" },
     ],
   },
   services: {
@@ -136,55 +165,153 @@ export const navLinks = {
 };
 
 export const stats = [
-  { value: "10+", label: "Years of experience" },
-  { value: "50+", label: "Engineers on bench" },
-  { value: "100+", label: "Projects delivered" },
-  { value: "48hr", label: "Avg. onboarding time" },
+  { value: "11+", label: "Years Experience" },
+  { value: "200+", label: "Projects" },
+  { value: "50+", label: "Happy Clients" },
+  { value: "24hr", label: "Response" },
+];
+
+export const heroTech = [
+  "React",
+  "Next.js",
+  "Node.js",
+  "Python",
+  "Flutter",
 ];
 
 export const homeServices = [
   {
-    title: "IT Staff Augmentation",
+    title: "Web Development",
     description:
-      "Scale your engineering team on demand with pre-vetted developers, AI engineers, and DevOps specialists — embedded in your workflow within days, not months.",
-    features: [
-      "Dedicated or flexible resources",
-      "Full-stack, mobile & AI talent",
-      "Timezone-aligned teams",
-      "No long-term lock-in",
-    ],
-    icon: "users",
-    href: "/services/staff-augmentation",
-    featured: true,
+      "Scalable web apps and sites with React, Next.js, and Node.js — from landing pages to enterprise platforms.",
+    icon: "globe",
+    href: "/services/web-apps",
   },
   {
-    title: "AI & LLM Solutions",
+    title: "Mobile App Development",
     description:
-      "Build production-ready AI systems — custom LLM integrations, RAG pipelines, AI agents, and intelligent automation that delivers real business outcomes.",
-    features: [
-      "LLM integration & fine-tuning",
-      "RAG & knowledge bases",
-      "AI agents & copilots",
-      "MCP & API orchestration",
-    ],
+      "Native and cross-platform iOS & Android apps with Flutter and React Native, ready for the stores.",
+    icon: "smartphone",
+    href: "/services/mobile-apps",
+  },
+  {
+    title: "UI/UX Design",
+    description:
+      "Product design that converts — wireframes, prototypes, and design systems your users actually enjoy.",
+    icon: "palette",
+    href: "/services/web-apps",
+  },
+  {
+    title: "Ecommerce Development",
+    description:
+      "High-converting stores with payments, inventory, and admin dashboards built for growth.",
+    icon: "shopping",
+    href: "/services/web-apps",
+  },
+  {
+    title: "AI Solutions",
+    description:
+      "Production LLM integrations, RAG pipelines, agents, and copilots that deliver measurable ROI.",
     icon: "brain",
     href: "/services/ai",
-    featured: true,
   },
   {
-    title: "Development Services",
+    title: "Dedicated Developers",
     description:
-      "End-to-end product engineering — web apps, mobile platforms, and custom software built with modern stacks and shipped to production fast.",
-    features: [
-      "Web & mobile development",
-      "Custom software & APIs",
-      "Cloud-native architecture",
-      "CI/CD & DevOps setup",
-    ],
-    icon: "code",
-    href: "/services/web-apps",
-    featured: true,
+      "Pre-vetted engineers who join your stack, tools, and sprints — as a true extension of your team.",
+    icon: "user",
+    href: "/services/staff-augmentation",
   },
+  {
+    title: "IT Staff Augmentation",
+    description:
+      "Scale your engineering capacity on demand. Flexible contracts, timezone overlap, zero hiring friction.",
+    icon: "users",
+    href: "/services/staff-augmentation",
+  },
+  {
+    title: "Maintenance & Support",
+    description:
+      "Post-launch care — monitoring, updates, bug fixes, and performance improvements so products stay healthy.",
+    icon: "wrench",
+    href: "/services/helpdesk",
+  },
+];
+
+export const technologies = [
+  "React",
+  "Next.js",
+  "Node.js",
+  "Express",
+  "Python",
+  "FastAPI",
+  "Flutter",
+  "React Native",
+  "AWS",
+  "Docker",
+  "PostgreSQL",
+  "MongoDB",
+  "Firebase",
+  "GraphQL",
+  "Redis",
+  "TypeScript",
+];
+
+export const trustBadges = [
+  "React",
+  "Next.js",
+  "AWS",
+  "Vercel",
+  "Docker",
+  "GitHub",
+  "Google Cloud",
+];
+
+export const homepageIndustries = [
+  { label: "Healthcare", href: "/industries/healthcare", emoji: "⚕️" },
+  { label: "FinTech", href: "/industries", emoji: "💳" },
+  { label: "Education", href: "/industries/education", emoji: "🏫" },
+  { label: "Real Estate", href: "/industries/real-estate", emoji: "🏠" },
+  { label: "Travel", href: "/industries", emoji: "✈️" },
+  { label: "Retail", href: "/industries", emoji: "🛍️" },
+  { label: "Manufacturing", href: "/industries", emoji: "🏭" },
+  { label: "Logistics", href: "/industries", emoji: "🚚" },
+  { label: "Construction", href: "/industries", emoji: "🏗️" },
+  { label: "Ecommerce", href: "/industries", emoji: "🛒" },
+  { label: "SaaS", href: "/industries", emoji: "☁️" },
+  { label: "AI", href: "/services/ai", emoji: "🤖" },
+];
+
+export const whyChoose = [
+  { title: "11+ Years Experience", description: "Proven delivery across startups and enterprises worldwide." },
+  { title: "Dedicated Team", description: "A focused squad with a project manager assigned to you." },
+  { title: "Transparent Pricing", description: "Clear estimates, no surprise invoices, flexible engagement models." },
+  { title: "NDA Protection", description: "Your IP and ideas stay confidential from day one." },
+  { title: "Source Code Ownership", description: "You own the code. Full handover with documentation." },
+  { title: "Agile Development", description: "Sprint-based delivery with demos and feedback loops." },
+  { title: "Weekly Reports", description: "Progress, blockers, and next steps — every week." },
+  { title: "Timezone Support", description: "Overlap with US, UK, Canada, UAE, and APAC working hours." },
+  { title: "Fast Delivery", description: "Ship MVPs and features without the hiring bottleneck." },
+  { title: "Post Launch Support", description: "Maintenance, monitoring, and iteration after go-live." },
+];
+
+export const process = [
+  { title: "Discovery", description: "Understand goals, users, constraints, and success metrics." },
+  { title: "Planning", description: "Scope, architecture, timeline, and engagement model." },
+  { title: "UI/UX", description: "Wireframes and high-fidelity designs that convert." },
+  { title: "Development", description: "Agile sprints with clean, documented code." },
+  { title: "Testing", description: "QA, performance, security, and device coverage." },
+  { title: "Deployment", description: "CI/CD, cloud setup, and production launch." },
+  { title: "Support", description: "Monitoring, fixes, and continuous improvement." },
+];
+
+export const conversionTrust = [
+  "5-star client rating",
+  "Response within 24 hours",
+  "Free consultation",
+  "NDA available",
+  "Dedicated project manager",
+  "Post-launch support",
 ];
 
 export const staffAugmentation = {
@@ -344,41 +471,57 @@ export const approach = [
 
 export const portfolio = [
   {
-    title: "SW Shopper",
-    category: "Web Development",
-    tech: "React, Node.js",
-    color: "from-orange-400 to-amber-500",
-    image: "/images/projects/sw-shopper-cover.jpg",
+    title: "HavenHome",
+    category: "Mobile E-Commerce",
+    tech: "Flutter, Firebase, Node.js",
+    color: "from-emerald-400 to-green-600",
+    image: "/images/projects/havenhome-furniture.jpg",
   },
   {
-    title: "Trails Sports Events",
-    category: "Web Development",
-    tech: "Next.js, PostgreSQL",
-    color: "from-violet-400 to-purple-500",
-    image: "/images/projects/trails-sports-cover.jpg",
+    title: "GlowEase Beauty",
+    category: "Beauty E-Commerce",
+    tech: "Next.js, Node.js, Stripe",
+    color: "from-lime-300 to-emerald-500",
+    image: "/images/projects/glowease-beauty.jpg",
   },
   {
-    title: "I Mobile Accessories",
-    category: "E-Commerce",
-    tech: "WordPress, WooCommerce",
-    color: "from-emerald-400 to-teal-500",
-    image: "/images/projects/i-mobile-accessories-cover.jpg",
-  },
-  {
-    title: "Q8 Padel",
-    category: "Sports Platform",
+    title: "PulseFit",
+    category: "Health & Fitness",
     tech: "React Native, Firebase",
-    color: "from-sky-400 to-blue-500",
-    image: "/images/projects/q8-padel-cover.jpg",
+    color: "from-violet-400 to-purple-600",
+    image: "/images/projects/pulsefit-health.jpg",
+  },
+  {
+    title: "SpaceMagic AI",
+    category: "AI Interior Design",
+    tech: "Flutter, Python, OpenAI",
+    color: "from-stone-300 to-amber-500",
+    image: "/images/projects/spacemagic-ai.jpg",
+  },
+  {
+    title: "AuraWear",
+    category: "Fashion E-Commerce",
+    tech: "Next.js, React, Stripe",
+    color: "from-stone-400 to-amber-700",
+    image: "/images/projects/aurawear-fashion.jpg",
+  },
+  {
+    title: "ProHome Services",
+    category: "On-Demand Services",
+    tech: "Flutter, Node.js, Maps",
+    color: "from-green-500 to-emerald-800",
+    image: "/images/projects/prohome-services.jpg",
   },
 ];
 
 export const testimonials = [
   {
     quote:
-      "Wxit placed three senior React developers on our team in under a week. They integrated seamlessly and helped us ship our MVP two months ahead of schedule.",
+      "Working with WXIT was fantastic. They placed three senior React developers on our team in under a week and helped us ship our MVP two months ahead of schedule.",
     author: "Sarah Mitchell",
     role: "CTO, TechStart Inc.",
+    country: "USA",
+    rating: 5,
     metric: "2×",
     metricLabel: "faster delivery",
   },
@@ -387,14 +530,18 @@ export const testimonials = [
       "Their AI team built a custom RAG pipeline over our internal docs. Our support team now resolves 40% of tickets automatically with the LLM copilot they delivered.",
     author: "Rajesh Kumar",
     role: "VP Engineering, DataFlow",
+    country: "India",
+    rating: 5,
     metric: "40%",
     metricLabel: "tickets auto-resolved",
   },
   {
     quote:
-      "We augmented our team with Wxit's AI engineers for a 6-month LLM integration project. The quality and communication were outstanding throughout.",
+      "We augmented our team with WXIT's AI engineers for a 6-month LLM integration project. The quality, English communication, and weekly updates were outstanding.",
     author: "Emma Thompson",
     role: "Head of Product, HealthFirst",
+    country: "UK",
+    rating: 5,
     metric: "6mo",
     metricLabel: "engagement, zero churn",
   },
@@ -439,6 +586,49 @@ export const trustedLogos = [
 ];
 
 export const footerLinks = {
+  quickLinks: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "Case Studies", href: "/case-studies" },
+    { label: "Contact", href: "/contact" },
+    { label: "Careers", href: "/careers" },
+  ],
+  services: [
+    { label: "Web Development", href: "/services/web-apps" },
+    { label: "Mobile Apps", href: "/services/mobile-apps" },
+    { label: "AI Solutions", href: "/services/ai" },
+    { label: "Staff Augmentation", href: "/services/staff-augmentation" },
+    { label: "Custom Software", href: "/services/custom-software" },
+    { label: "All Services", href: "/services" },
+  ],
+  technologies: [
+    { label: "React", href: "/#technologies" },
+    { label: "Next.js", href: "/#technologies" },
+    { label: "Node.js", href: "/#technologies" },
+    { label: "Python", href: "/#technologies" },
+    { label: "Flutter", href: "/#technologies" },
+    { label: "AWS", href: "/#technologies" },
+  ],
+  industries: [
+    { label: "Healthcare", href: "/industries/healthcare" },
+    { label: "Education", href: "/industries/education" },
+    { label: "Real Estate", href: "/industries/real-estate" },
+    { label: "Cyber Security", href: "/industries/cyber-security" },
+    { label: "All Industries", href: "/industries" },
+  ],
+  legal: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
+    { label: "Sitemap", href: "/sitemap.xml" },
+  ],
+  company: [
+    { label: "About", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms and Conditions", href: "/terms" },
+    { label: "Careers", href: "/careers" },
+  ],
   expertise: [
     "Mobile Application Development",
     "Android Development",
@@ -456,12 +646,5 @@ export const footerLinks = {
     "24×7 Help Desk Support",
     "Business Process Automation",
     "Testing Automation",
-  ],
-  company: [
-    { label: "About", href: "/about" },
-    { label: "Contact Us", href: "/contact" },
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms and Conditions", href: "/terms" },
-    { label: "Careers", href: "/careers" },
   ],
 };

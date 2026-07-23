@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  Calendar,
   Clock,
   Mail,
   MapPin,
@@ -25,7 +26,6 @@ export default function ContactPage() {
 
   return (
     <>
-      {/* Page hero */}
       <section className="hero-grid border-b border-border py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">
@@ -40,7 +40,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Quick highlights */}
       <section className="border-b border-border bg-surface-muted py-8">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 sm:grid-cols-4 sm:px-6 lg:px-8">
           {contactPage.highlights.map((item) => (
@@ -52,19 +51,17 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Form + direct contact */}
-      <section className="py-16 sm:py-24">
+      <section id="quote" className="scroll-mt-24 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-5">
-            {/* Left: contact details */}
             <div className="space-y-8 lg:col-span-2">
               <div>
                 <h2 className="text-2xl font-bold text-foreground">
                   Get in touch
                 </h2>
                 <p className="mt-2 text-muted">
-                  Reach us by phone, email, or WhatsApp — or fill out the form
-                  and our team will get back to you shortly.
+                  WhatsApp, email, or book a call — or send the form and we&apos;ll
+                  reply within 24 hours.
                 </p>
               </div>
 
@@ -110,6 +107,21 @@ export default function ContactPage() {
                   </div>
                 </a>
 
+                <a
+                  href={`mailto:${company.email}?subject=Book%20a%20call%20with%20WXIT`}
+                  className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-primary/30 hover:bg-primary-light/30"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary">
+                    <Calendar size={20} />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-foreground">Book a Call</p>
+                    <p className="mt-0.5 text-muted">
+                      Free consultation — reply within 24 hours
+                    </p>
+                  </div>
+                </a>
+
                 {primaryOffice && (
                   <div className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-5">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary">
@@ -138,14 +150,14 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right: form */}
             <div className="lg:col-span-3">
               <div className="rounded-2xl border border-border bg-surface p-8 shadow-sm sm:p-10">
                 <h2 className="text-xl font-bold text-foreground">
-                  Send us a message
+                  Free project estimation
                 </h2>
                 <p className="mt-1 text-sm text-muted">
-                  Please contact us via the form below for more info.
+                  Name, email, company, budget, and a short description — we&apos;ll
+                  come back with next steps.
                 </p>
 
                 {submitted ? (
@@ -161,30 +173,29 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-                    <div>
-                      <label
-                        htmlFor="name"
-                        className="mb-1.5 block text-sm font-medium"
-                      >
-                        Your Name <span className="text-primary">*</span>
-                      </label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        required
-                        placeholder="Enter your full name"
-                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                      />
-                    </div>
-
                     <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="name"
+                          className="mb-1.5 block text-sm font-medium"
+                        >
+                          Name <span className="text-primary">*</span>
+                        </label>
+                        <input
+                          id="name"
+                          name="name"
+                          type="text"
+                          required
+                          placeholder="Your full name"
+                          className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        />
+                      </div>
                       <div>
                         <label
                           htmlFor="email"
                           className="mb-1.5 block text-sm font-medium"
                         >
-                          Email Address <span className="text-primary">*</span>
+                          Email <span className="text-primary">*</span>
                         </label>
                         <input
                           id="email"
@@ -195,55 +206,44 @@ export default function ContactPage() {
                           className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                         />
                       </div>
-                      <div>
-                        <label
-                          htmlFor="phone"
-                          className="mb-1.5 block text-sm font-medium"
-                        >
-                          Phone Number <span className="text-primary">*</span>
-                        </label>
-                        <input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          required
-                          placeholder="+91 98765 43210"
-                          className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                        />
-                      </div>
                     </div>
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label
-                          htmlFor="subject"
+                          htmlFor="company"
                           className="mb-1.5 block text-sm font-medium"
                         >
-                          Subject <span className="text-primary">*</span>
+                          Company
                         </label>
                         <input
-                          id="subject"
-                          name="subject"
+                          id="company"
+                          name="company"
                           type="text"
-                          required
-                          placeholder="Project inquiry"
+                          placeholder="Your company name"
                           className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                         />
                       </div>
                       <div>
                         <label
-                          htmlFor="service"
+                          htmlFor="budget"
                           className="mb-1.5 block text-sm font-medium"
                         >
-                          Service Interested In
+                          Budget
                         </label>
                         <select
-                          id="service"
-                          name="service"
+                          id="budget"
+                          name="budget"
                           className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                          defaultValue=""
                         >
-                          {contactPage.formServices.map((service) => (
-                            <option key={service}>{service}</option>
+                          <option value="" disabled>
+                            Select budget range
+                          </option>
+                          {contactPage.budgets.map((budget) => (
+                            <option key={budget} value={budget}>
+                              {budget}
+                            </option>
                           ))}
                         </select>
                       </div>
@@ -251,23 +251,41 @@ export default function ContactPage() {
 
                     <div>
                       <label
+                        htmlFor="service"
+                        className="mb-1.5 block text-sm font-medium"
+                      >
+                        Service Interested In
+                      </label>
+                      <select
+                        id="service"
+                        name="service"
+                        className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      >
+                        {contactPage.formServices.map((service) => (
+                          <option key={service}>{service}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
                         htmlFor="message"
                         className="mb-1.5 block text-sm font-medium"
                       >
-                        Your Message <span className="text-primary">*</span>
+                        Project Description <span className="text-primary">*</span>
                       </label>
                       <textarea
                         id="message"
                         name="message"
                         rows={5}
                         required
-                        placeholder="Tell us about your project, team requirements, or AI use case..."
+                        placeholder="Tell us about your goals, timeline, and tech preferences..."
                         className="w-full resize-none rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                       />
                     </div>
 
                     <Button type="submit" size="lg" className="w-full sm:w-auto">
-                      Submit Message
+                      Submit
                       <Send size={16} />
                     </Button>
                   </form>
@@ -278,7 +296,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Branch offices */}
       <section className="border-t border-border bg-surface-muted py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center text-2xl font-bold text-foreground sm:text-3xl">
@@ -323,7 +340,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map */}
       {mapOffice?.mapEmbedUrl && (
         <section className="border-t border-border">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">

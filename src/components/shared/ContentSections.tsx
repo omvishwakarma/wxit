@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 
 function ProjectImage({
   project,
-  className = "h-44 sm:h-48",
+  className = "h-48 sm:h-56",
 }: {
   project: Pick<Project, "title" | "color" | "image">;
   className?: string;
@@ -19,7 +19,7 @@ function ProjectImage({
           src={project.image}
           alt={project.title}
           fill
-          className="object-cover transition-transform duration-300 hover:scale-105"
+          className="object-cover object-top transition-transform duration-300 hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
       </div>
@@ -37,7 +37,10 @@ function ProjectImage({
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="card-hover overflow-hidden rounded-2xl border border-border bg-surface">
+    <div
+      id={project.slug}
+      className="card-hover overflow-hidden rounded-2xl border border-border bg-surface scroll-mt-24"
+    >
       <ProjectImage project={project} />
       <div className="p-6">
         <p className="text-xs font-medium uppercase tracking-wider text-primary">
@@ -45,7 +48,51 @@ export function ProjectCard({ project }: { project: Project }) {
         </p>
         <h3 className="mt-1 font-bold text-foreground">{project.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
-        <p className="mt-3 text-xs text-muted">Tech: {project.tech}</p>
+        {project.problem && (
+          <div className="mt-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-foreground">
+              Client Problem
+            </p>
+            <p className="mt-1 text-sm text-muted">{project.problem}</p>
+          </div>
+        )}
+        {project.solution && (
+          <div className="mt-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-foreground">
+              Solution
+            </p>
+            <p className="mt-1 text-sm text-muted">{project.solution}</p>
+          </div>
+        )}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {project.tech.split(", ").map((t) => (
+            <span
+              key={t}
+              className="rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-muted"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+          {project.duration && (
+            <span className="text-muted">Duration: {project.duration}</span>
+          )}
+          {project.liveDemo ? (
+            <a
+              href={project.liveDemo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary hover:underline"
+            >
+              Live Demo
+            </a>
+          ) : (
+            <Link href="/case-studies" className="font-semibold text-primary hover:underline">
+              View Case Study
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -63,7 +110,7 @@ export function ProjectCardLink({
       href={href}
       className="card-hover group overflow-hidden rounded-2xl border border-border bg-surface"
     >
-      <ProjectImage project={project} className="h-40" />
+      <ProjectImage project={project} className="h-44 sm:h-52" />
       <div className="p-5">
         <p className="text-xs font-medium uppercase tracking-wider text-primary">
           {project.category}
@@ -95,15 +142,21 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
       </div>
       <div className="mt-6 space-y-4">
         <div>
-          <p className="text-sm font-semibold text-foreground">Challenge</p>
+          <p className="text-sm font-semibold text-foreground">Problem</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">{study.challenge}</p>
         </div>
         <div>
           <p className="text-sm font-semibold text-foreground">Solution</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">{study.solution}</p>
         </div>
+        {study.development && (
+          <div>
+            <p className="text-sm font-semibold text-foreground">Development</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted">{study.development}</p>
+          </div>
+        )}
         <div>
-          <p className="text-sm font-semibold text-foreground">Results</p>
+          <p className="text-sm font-semibold text-foreground">Result</p>
           <ul className="mt-2 space-y-1">
             {study.results.map((r) => (
               <li key={r} className="flex items-start gap-2 text-sm text-muted">
@@ -113,6 +166,17 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
             ))}
           </ul>
         </div>
+        {study.review && (
+          <div className="rounded-xl bg-surface-muted p-4">
+            <p className="text-sm font-semibold text-foreground">Client Review</p>
+            <p className="mt-1 text-sm italic leading-relaxed text-muted">
+              &ldquo;{study.review}&rdquo;
+            </p>
+            {study.reviewer && (
+              <p className="mt-2 text-xs font-medium text-primary">{study.reviewer}</p>
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap gap-2 pt-2">
           {study.tech.map((t) => (
             <span
