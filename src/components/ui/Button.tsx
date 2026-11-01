@@ -13,11 +13,11 @@ type ButtonProps = {
 
 const variants = {
   primary:
-    "bg-primary text-white hover:bg-primary-hover shadow-sm hover:shadow-md",
+    "bg-primary text-white shadow-[0_8px_20px_rgba(230,69,15,0.25)] hover:bg-primary-hover hover:shadow-[0_10px_24px_rgba(230,69,15,0.3)]",
   secondary:
-    "bg-foreground text-white hover:bg-foreground/90 shadow-sm hover:shadow-md",
+    "bg-ink text-white hover:bg-ink/90 shadow-sm hover:shadow-md",
   outline:
-    "border-2 border-border bg-surface text-foreground hover:border-foreground/30 hover:bg-surface-muted",
+    "border border-border bg-white text-foreground hover:border-primary/40 hover:bg-primary-light",
   ghost: "text-foreground hover:bg-surface-muted",
 };
 

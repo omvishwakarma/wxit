@@ -20,7 +20,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-white/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Logo priority height={36} />
 
@@ -30,7 +30,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-lg px-2.5 py-2 text-sm font-medium transition-colors xl:px-3",
+                "rounded-lg px-2 py-2 text-sm font-medium transition-colors xl:px-2.5",
                 isActive(item.href)
                   ? "bg-surface-muted text-primary"
                   : "text-foreground hover:bg-surface-muted"

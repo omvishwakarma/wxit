@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/industries",
     "/contact",
     "/careers",
+    "/services/ai-automation",
   ].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: now,

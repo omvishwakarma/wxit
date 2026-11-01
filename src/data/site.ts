@@ -26,7 +26,10 @@ export const contactPage = {
     "Mobile App Development",
     "UI/UX Design",
     "Ecommerce Development",
+    "AI Automation & CRM (NEXUS)",
     "AI Solutions",
+    "Digital Marketing",
+    "SEO / SEM",
     "Dedicated Developers",
     "IT Staff Augmentation",
     "Maintenance & Support",
@@ -81,9 +84,9 @@ export const contactPage = {
 export const primaryNav = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Digital Marketing", href: "/#digital-marketing" },
+  { label: "NEXUS", href: "/services/ai-automation" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Technologies", href: "/#technologies" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -143,6 +146,7 @@ export const navLinks = {
         title: "IT & AI",
         emoji: "🚀",
         items: [
+          { label: "NEXUS — AI Automation & CRM", href: "/services/ai-automation" },
           { label: "IT Staff Augmentation", href: "/services/staff-augmentation" },
           { label: "Artificial Intelligence", href: "/services/ai" },
           { label: "AR/VR Solutions", href: "/services/ar-vr" },
@@ -151,11 +155,27 @@ export const navLinks = {
         ],
       },
       {
+        title: "Digital Marketing",
+        emoji: "📣",
+        items: [
+          { label: "Digital Marketing", href: "/services/digital-marketing" },
+          { label: "SEO", href: "/services/seo" },
+          { label: "SEM & Paid Ads", href: "/services/sem" },
+          { label: "Social Media Marketing", href: "/services/social-media" },
+          { label: "Content Marketing", href: "/services/content-marketing" },
+          { label: "Email Marketing", href: "/services/email-marketing" },
+          { label: "Branding & Marketing", href: "/services/branding" },
+          { label: "Performance Marketing", href: "/services/performance-marketing" },
+          { label: "Analytics & CRO", href: "/services/analytics-cro" },
+          { label: "Video Marketing", href: "/services/video-marketing" },
+          { label: "Influencer Marketing", href: "/services/influencer-marketing" },
+          { label: "Local SEO", href: "/services/local-seo" },
+        ],
+      },
+      {
         title: "Business Support",
         emoji: "🎧",
         items: [
-          { label: "Digital Marketing", href: "/services/digital-marketing" },
-          { label: "Branding & Marketing", href: "/services/branding" },
           { label: "24×7 HelpDesk Services", href: "/services/helpdesk" },
           { label: "Testing Automation", href: "/services/testing" },
         ],
@@ -216,11 +236,18 @@ export const homeServices = [
     href: "/services/ai",
   },
   {
-    title: "Dedicated Developers",
+    title: "Digital Marketing",
     description:
-      "Pre-vetted engineers who join your stack, tools, and sprints — as a true extension of your team.",
-    icon: "user",
-    href: "/services/staff-augmentation",
+      "SEO, paid ads, social, content, email, and CRO — a full growth stack that turns traffic into leads.",
+    icon: "megaphone",
+    href: "/#digital-marketing",
+  },
+  {
+    title: "NEXUS — AI + CRM",
+    description:
+      "AI automation, intelligent CRM, and custom software in one system you own — not another SaaS login.",
+    icon: "sparkles",
+    href: "/services/ai-automation",
   },
   {
     title: "IT Staff Augmentation",
@@ -228,13 +255,6 @@ export const homeServices = [
       "Scale your engineering capacity on demand. Flexible contracts, timezone overlap, zero hiring friction.",
     icon: "users",
     href: "/services/staff-augmentation",
-  },
-  {
-    title: "Maintenance & Support",
-    description:
-      "Post-launch care — monitoring, updates, bug fixes, and performance improvements so products stay healthy.",
-    icon: "wrench",
-    href: "/services/helpdesk",
   },
 ];
 
@@ -598,8 +618,9 @@ export const footerLinks = {
     { label: "Web Development", href: "/services/web-apps" },
     { label: "Mobile Apps", href: "/services/mobile-apps" },
     { label: "AI Solutions", href: "/services/ai" },
-    { label: "Staff Augmentation", href: "/services/staff-augmentation" },
-    { label: "Custom Software", href: "/services/custom-software" },
+    { label: "NEXUS AI + CRM", href: "/services/ai-automation" },
+    { label: "Digital Marketing", href: "/services/digital-marketing" },
+    { label: "SEO", href: "/services/seo" },
     { label: "All Services", href: "/services" },
   ],
   technologies: [

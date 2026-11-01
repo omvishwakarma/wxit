@@ -4,26 +4,28 @@ import { Logo } from "@/components/layout/Logo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface-muted">
+    <footer className="bg-ink text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
-            <Logo height={40} />
-            <p className="mt-4 text-sm leading-relaxed text-muted">
+            <span className="inline-flex rounded-lg bg-white px-2 py-1">
+              <Logo height={36} />
+            </span>
+            <p className="mt-4 text-sm leading-relaxed text-white/65">
               {company.fullName} — scalable web, mobile &amp; AI solutions for
               startups and enterprises. {company.yearsExperience}+ years of
               delivery worldwide.
             </p>
-            <p className="mt-2 text-sm text-muted">{company.address}</p>
-            <div className="mt-6 space-y-2 text-sm text-muted">
+            <p className="mt-2 text-sm text-white/55">{company.address}</p>
+            <div className="mt-6 space-y-2 text-sm text-white/65">
               <p>
-                <span className="font-medium text-foreground">Phone:</span>{" "}
+                <span className="font-medium text-white">Phone:</span>{" "}
                 <a href={company.phoneHref} className="hover:text-primary">
                   {company.phone}
                 </a>
               </p>
               <p>
-                <span className="font-medium text-foreground">Email:</span>{" "}
+                <span className="font-medium text-white">Email:</span>{" "}
                 <a href={`mailto:${company.email}`} className="hover:text-primary">
                   {company.email}
                 </a>
@@ -42,13 +44,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
               Quick Links
             </h3>
             <ul className="space-y-2">
               {footerLinks.quickLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-muted hover:text-primary">
+                  <Link href={item.href} className="text-sm text-white/60 hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -57,13 +59,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
               Services
             </h3>
             <ul className="space-y-2">
               {footerLinks.services.map((item) => (
                 <li key={item.href + item.label}>
-                  <Link href={item.href} className="text-sm text-muted hover:text-primary">
+                  <Link href={item.href} className="text-sm text-white/60 hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -72,13 +74,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
               Technologies
             </h3>
             <ul className="space-y-2">
               {footerLinks.technologies.map((item) => (
                 <li key={item.label}>
-                  <Link href={item.href} className="text-sm text-muted hover:text-primary">
+                  <Link href={item.href} className="text-sm text-white/60 hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -87,13 +89,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-foreground">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
               Industries
             </h3>
             <ul className="space-y-2">
               {footerLinks.industries.map((item) => (
                 <li key={item.href + item.label}>
-                  <Link href={item.href} className="text-sm text-muted hover:text-primary">
+                  <Link href={item.href} className="text-sm text-white/60 hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -102,8 +104,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-          <p className="text-sm text-muted">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+          <p className="text-sm text-white/50">
             © {new Date().getFullYear()} {company.fullName} | All Rights Reserved
           </p>
           <div className="flex flex-wrap justify-center gap-6">
@@ -111,7 +113,7 @@ export function Footer() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm text-muted hover:text-primary"
+                className="text-sm text-white/50 hover:text-white"
               >
                 {item.label}
               </Link>

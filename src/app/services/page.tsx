@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `${company.fullName} — web development, mobile apps, UI/UX, ecommerce, AI solutions, dedicated developers, and IT staff augmentation.`,
+  description: `${company.fullName} — web, mobile, AI automation & CRM, and a full digital marketing stack: SEO, SEM, social, content, email, branding, and CRO.`,
 };
 
 export default function ServicesPage() {
@@ -21,8 +21,27 @@ export default function ServicesPage() {
           <SectionHeading
             eyebrow="Services"
             title="Your complete digital toolkit"
-            description="IT staff augmentation, AI & LLM solutions, and full product engineering — everything you need to build, automate, and scale."
+            description="Product engineering, NEXUS AI automation & CRM, and every digital marketing service — one partner to build, automate, and grow."
           />
+          <Link
+            href="/services/ai-automation"
+            className="card-hover mt-12 block overflow-hidden rounded-3xl border border-primary/30 bg-surface p-8"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              Featured — NEXUS
+            </p>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
+              AI Automation + Intelligent CRM + Custom Software
+            </h2>
+            <p className="mt-3 max-w-2xl text-muted">
+              One system you own. Agents qualify leads, CRM tracks the pipeline,
+              and custom software runs delivery — without stitching five SaaS tools.
+            </p>
+            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+              Open the NEXUS page
+              <ArrowRight size={14} />
+            </span>
+          </Link>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {homeServices.map((service) => (
               <Link

@@ -19,7 +19,7 @@ export function TrustedBy() {
                 alt={logo.name}
                 width={logo.width}
                 height={logo.height}
-                className="h-8 w-auto max-w-[140px] object-contain opacity-30 grayscale"
+                className="h-8 w-auto max-w-[140px] object-contain opacity-40 grayscale"
                 unoptimized
               />
             ))}

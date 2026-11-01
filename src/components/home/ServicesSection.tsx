@@ -3,12 +3,12 @@ import {
   ArrowRight,
   Brain,
   Globe,
+  Megaphone,
   Palette,
   ShoppingCart,
   Smartphone,
-  UserCheck,
+  Sparkles,
   Users,
-  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { homeServices } from "@/data/site";
@@ -20,9 +20,9 @@ const iconMap: Record<string, LucideIcon> = {
   palette: Palette,
   shopping: ShoppingCart,
   brain: Brain,
-  user: UserCheck,
+  megaphone: Megaphone,
+  sparkles: Sparkles,
   users: Users,
-  wrench: Wrench,
 };
 
 export function ServicesSection() {

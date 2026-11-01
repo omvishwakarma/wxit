@@ -2,6 +2,7 @@ import { Hero } from "@/components/home/Hero";
 import { TrustedBy } from "@/components/home/TrustedBy";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
+import { DigitalMarketingSection } from "@/components/home/DigitalMarketingSection";
 import { MidCTA } from "@/components/home/MidCTA";
 import { TechnologiesSection } from "@/components/home/TechnologiesSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <TrustedBy />
       <TrustSection />
       <ServicesSection />
+      <DigitalMarketingSection />
       <MidCTA />
       <TechnologiesSection />
       <IndustriesSection />

@@ -12,7 +12,7 @@ export function MidCTA({
   return (
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-border bg-surface px-6 py-10 text-center sm:px-12">
+        <div className="rounded-3xl border border-border bg-white px-6 py-10 text-center shadow-sm sm:px-12">
           <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
             {title}
           </h2>

@@ -1,17 +1,19 @@
 @import "tailwindcss";
+/* Professional light theme */
 
 :root {
-  --background: #fffdf9;
-  --foreground: #201515;
-  --muted: #6b6560;
-  --border: #e8e4df;
-  --primary: #ff4f00;
-  --primary-hover: #e64600;
-  --primary-light: #fff4ee;
+  --background: #f6f4f1;
+  --foreground: #16181d;
+  --muted: #5c6370;
+  --border: #e4dfd8;
+  --primary: #e6450f;
+  --primary-hover: #c93b0c;
+  --primary-light: #fff1ea;
   --surface: #ffffff;
-  --surface-muted: #faf8f5;
-  --accent-purple: #5c37ff;
-  --accent-green: #00c853;
+  --surface-muted: #efebe6;
+  --ink: #121826;
+  --accent-purple: #5b4cdb;
+  --accent-green: #0f9f6e;
 }
 
 @theme inline {
@@ -24,6 +26,7 @@
   --color-primary-light: var(--primary-light);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
   --color-accent-purple: var(--accent-purple);
   --color-accent-green: var(--accent-green);
   --font-sans: var(--font-dm-sans);
@@ -35,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
@@ -44,7 +48,7 @@ body {
 }
 
 ::selection {
-  background: var(--primary-light);
+  background: #ffd8c7;
   color: var(--foreground);
 }
 
@@ -60,11 +64,21 @@ body {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 69, 15, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(230, 69, 15, 0);
   }
 }
 
@@ -76,8 +90,12 @@ body {
   animation: fade-up 0.6s ease-out forwards;
 }
 
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
 .gradient-text {
-  background: linear-gradient(135deg, var(--primary) 0%, #ff8a50 100%);
+  background: linear-gradient(135deg, #e6450f 0%, #ff7a3d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -85,16 +103,31 @@ body {
 
 .hero-grid {
   background-image:
-    radial-gradient(circle at 20% 50%, rgba(255, 79, 0, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(92, 55, 255, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 60% 80%, rgba(0, 200, 83, 0.04) 0%, transparent 40%);
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(230, 69, 15, 0.1), transparent 55%),
+    radial-gradient(circle at 92% 12%, rgba(230, 69, 15, 0.06), transparent 28%),
+    linear-gradient(180deg, #fffdfb 0%, #f6f4f1 100%);
 }
 
 .card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(32, 21, 21, 0.08);
+  transform: translateY(-3px);
+  border-color: rgba(230, 69, 15, 0.28);
+  box-shadow: 0 18px 40px rgba(22, 24, 29, 0.08);
+}
+
+.cta-panel {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(230, 69, 15, 0.28), transparent 42%),
+    radial-gradient(circle at 88% 80%, rgba(230, 69, 15, 0.12), transparent 36%),
+    linear-gradient(165deg, #1a2030 0%, #121826 100%);
+  color: #f4f2ee;
+}
+
+input,
+select,
+textarea {
+  color-scheme: light;
 }

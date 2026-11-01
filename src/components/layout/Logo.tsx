@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 
 type LogoProps = {
   className?: string;
-  /** Image height in pixels (width scales from logo aspect ~1024×212) */
   height?: number;
   priority?: boolean;
 };
@@ -20,11 +19,11 @@ export function Logo({ className, height = 36, priority = false }: LogoProps) {
       aria-label={`${company.name} — home`}
     >
       <Image
-        src="/images/wxit-logo.jpg"
+        src={company.logo}
         alt={`${company.name} Consultant Services`}
         width={width}
         height={height}
-        className="h-auto w-auto max-h-9 object-contain object-left sm:max-h-10"
+        className="object-contain object-left"
         style={{ height, width: "auto" }}
         priority={priority}
       />

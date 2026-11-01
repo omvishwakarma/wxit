@@ -1,3 +1,5 @@
+import { digitalMarketingServices } from "@/data/digital-marketing";
+
 export type ServiceDetail = {
   slug: string;
   title: string;
@@ -9,7 +11,7 @@ export type ServiceDetail = {
   relatedIndustries: { label: string; href: string }[];
 };
 
-export const servicesContent: ServiceDetail[] = [
+const engineeringServices: ServiceDetail[] = [
   {
     slug: "staff-augmentation",
     title: "IT Staff Augmentation",
@@ -283,23 +285,57 @@ export const servicesContent: ServiceDetail[] = [
     ],
   },
   {
-    slug: "digital-marketing",
-    title: "Digital Marketing",
+    slug: "helpdesk",
+    title: "24×7 HelpDesk Services",
     description:
-      "Result-driven digital marketing — SEO, SEM, social media, and content strategy to grow your online presence.",
+      "Always-on support for your products — monitoring, tickets, and first-response coverage across time zones.",
     longDescription:
-      "Grow your business with result-driven digital marketing. Wxit's marketing team delivers SEO, paid advertising, social media campaigns, and content strategy that generates measurable ROI and worldwide presence for your brand.",
-    features: ["SEO & SEM", "Social media marketing", "Content strategy", "Email campaigns", "Analytics & reporting", "Conversion optimization"],
-    technologies: ["Google Ads", "Meta Ads", "Google Analytics", "SEMrush", "HubSpot"],
+      "WXIT helpdesk teams cover L1/L2 support, uptime checks, and ticket triage so your customers get answers while your engineers keep shipping.",
+    features: [
+      "24×7 ticket coverage",
+      "L1 / L2 support",
+      "SLA-based response",
+      "Knowledge-base setup",
+      "Escalation playbooks",
+      "Weekly incident reports",
+    ],
+    technologies: ["Zendesk", "Freshdesk", "Jira", "Slack", "PagerDuty"],
     process: [
-      { step: "Audit", description: "Analyze current digital presence and competitors." },
-      { step: "Strategy", description: "Channel mix, budget allocation, and KPI targets." },
-      { step: "Execute", description: "Campaign launch with A/B testing and optimization." },
-      { step: "Report", description: "Monthly analytics with actionable insights." },
+      { step: "Scope", description: "Hours, SLAs, and tools." },
+      { step: "Playbooks", description: "Triage rules and escalation paths." },
+      { step: "Staff", description: "Train agents on your product." },
+      { step: "Improve", description: "Reduce repeat tickets every month." },
     ],
     relatedIndustries: [
-      { label: "Social", href: "/industries/social" },
-      { label: "Food Ordering", href: "/industries/food-ordering" },
+      { label: "SaaS", href: "/industries" },
+      { label: "Healthcare", href: "/industries/healthcare" },
+    ],
+  },
+  {
+    slug: "testing",
+    title: "Testing Automation",
+    description:
+      "QA and test automation for web, mobile, and APIs — so releases ship with confidence.",
+    longDescription:
+      "We design test strategy, automate regression, and plug CI so bugs are caught before users see them.",
+    features: [
+      "Test strategy & coverage",
+      "UI automation",
+      "API & contract tests",
+      "Mobile device labs",
+      "CI integration",
+      "Performance checks",
+    ],
+    technologies: ["Playwright", "Cypress", "Jest", "Appium", "k6", "GitHub Actions"],
+    process: [
+      { step: "Assess", description: "Risk areas and current coverage." },
+      { step: "Design", description: "Suites, data, and environments." },
+      { step: "Automate", description: "Stable scripts in CI." },
+      { step: "Report", description: "Dashboards and flaky-test cleanup." },
+    ],
+    relatedIndustries: [
+      { label: "FinTech", href: "/industries" },
+      { label: "Healthcare", href: "/industries/healthcare" },
     ],
   },
   {
@@ -362,6 +398,11 @@ export const servicesContent: ServiceDetail[] = [
       { label: "Media & Entertainment", href: "/industries/media" },
     ],
   },
+];
+
+export const servicesContent: ServiceDetail[] = [
+  ...engineeringServices,
+  ...digitalMarketingServices,
 ];
 
 export const servicesMap = Object.fromEntries(

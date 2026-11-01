@@ -73,7 +73,7 @@ export function AILLMSection() {
           </div>
         </div>
 
-        <div className="mt-16 rounded-2xl border border-border bg-foreground p-8 sm:p-10">
+        <div className="cta-panel mt-16 rounded-2xl p-8 sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wider text-primary">
@@ -90,7 +90,7 @@ export function AILLMSection() {
                 ].map((useCase) => (
                   <span
                     key={useCase}
-                    className="rounded-full border border-white/20 px-4 py-1.5 text-sm text-white/80"
+                    className="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/80"
                   >
                     {useCase}
                   </span>

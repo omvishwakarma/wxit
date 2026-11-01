@@ -26,7 +26,7 @@ export default function AboutPage() {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/50 to-foreground/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/25" />
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-12 pt-24 sm:px-6 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">
             {aboutPage.hero.title}
@@ -210,8 +210,7 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="pb-20 sm:pb-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-foreground px-8 py-16 text-center sm:px-16">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,79,0,0.15),transparent_60%)]" />
+          <div className="cta-panel relative overflow-hidden rounded-3xl px-8 py-16 text-center sm:px-16">
             <div className="relative">
               <h2 className="text-3xl font-bold text-white sm:text-4xl">
                 {aboutPage.cta.title}
